@@ -1,0 +1,491 @@
+:root {
+  /* ================================
+     COLOR VARIABLES
+     ================================ */
+
+  --backgroundColor: #222831;
+  --primaryColor: #393E46;
+  --numberColor: #EEEEEE;
+  --operatorColor: #00ADB5;
+
+  --displayColor: #181c22;
+  --clearColor: #ff5c5c;
+  --equalColor: #39d98a;
+  --backspaceColor: #ffad42;
+
+  --textDark: #222831;
+
+  /* ================================
+     EFFECT VARIABLES
+     ================================ */
+
+  --radius: 14px;
+  --buttonRadius: 12px;
+
+  --shadow:
+    0 20px 45px rgba(0, 0, 0, 0.35);
+
+  --buttonShadow:
+    0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ===================================
+   GLOBAL RESET
+   =================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+/* ===================================
+   BODY
+   =================================== */
+
+body {
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  background:
+    radial-gradient(
+      circle at top,
+      #303946 0%,
+      var(--backgroundColor) 55%
+    );
+
+  color: var(--numberColor);
+
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+
+  padding: 20px;
+}
+
+
+/* ===================================
+   HEADER
+   =================================== */
+
+header {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+h1 {
+  margin: 10px 0 20px;
+
+  color: var(--numberColor);
+
+  font-size: 2rem;
+  font-weight: 700;
+
+  letter-spacing: 2px;
+
+  text-align: center;
+
+  text-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.35);
+}
+
+
+/* ===================================
+   MAIN CALCULATOR
+   =================================== */
+
+main {
+  width: min(92vw, 380px);
+
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #414751,
+      var(--primaryColor)
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  border-radius: 22px;
+
+  box-shadow: var(--shadow);
+
+  backdrop-filter: blur(10px);
+}
+
+
+/* ===================================
+   DISPLAY
+   =================================== */
+
+.display {
+  width: 100%;
+  min-height: 100px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: flex-end;
+
+  padding: 20px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #1d2229,
+      var(--displayColor)
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.06);
+
+  border-radius: var(--radius);
+
+  color: var(--numberColor);
+
+  font-size: 2.5rem;
+  font-weight: 600;
+
+  letter-spacing: 1px;
+
+  overflow: hidden;
+
+  box-shadow:
+    inset 0 3px 8px rgba(0, 0, 0, 0.45),
+    0 4px 10px rgba(0, 0, 0, 0.15);
+
+  user-select: none;
+}
+
+
+/* ===================================
+   MAIN BUTTON CONTAINER
+   =================================== */
+
+.container {
+  display: grid;
+
+  grid-template-columns: 1fr 2fr 1fr;
+
+  grid-template-areas:
+    "clear numbers operators"
+    "equal numbers operators"
+    "dot numbers operators"
+    "backspace numbers operators";
+
+  gap: 10px;
+
+  align-items: stretch;
+}
+
+
+/* ===================================
+   CLEAR
+   =================================== */
+
+.clear {
+  grid-area: clear;
+}
+
+.clear button {
+  width: 100%;
+  height: 100%;
+
+  background:
+    linear-gradient(
+      145deg,
+      #ff6b6b,
+      var(--clearColor)
+    );
+
+  color: white;
+
+  box-shadow: var(--buttonShadow);
+}
+
+
+/* ===================================
+   NUMBERS
+   =================================== */
+
+.numbers {
+  grid-area: numbers;
+
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 10px;
+}
+
+
+/* ===================================
+   OPERATORS
+   =================================== */
+
+.operators {
+  grid-area: operators;
+
+  display: grid;
+
+  grid-template-columns: 1fr;
+
+  gap: 10px;
+}
+
+
+/* ===================================
+   EQUAL
+   =================================== */
+
+.equalTo {
+  grid-area: equal;
+}
+
+.equalTo button {
+  width: 100%;
+  height: 100%;
+
+  background:
+    linear-gradient(
+      145deg,
+      #45e69a,
+      var(--equalColor)
+    );
+
+  color: #10271c;
+
+  font-size: 1.5rem;
+
+  box-shadow: var(--buttonShadow);
+}
+
+
+/* ===================================
+   DOT
+   =================================== */
+
+.dot {
+  grid-area: dot;
+}
+
+.dot button {
+  width: 100%;
+  height: 100%;
+
+  background:
+    linear-gradient(
+      145deg,
+      #f7f7f7,
+      #d9d9d9
+    );
+
+  color: var(--textDark);
+
+  box-shadow: var(--buttonShadow);
+}
+
+
+/* ===================================
+   BACKSPACE
+   =================================== */
+
+.backspace {
+  grid-area: backspace;
+}
+
+.backspace button {
+  width: 100%;
+  height: 100%;
+
+  background:
+    linear-gradient(
+      145deg,
+      #ffc064,
+      var(--backspaceColor)
+    );
+
+  color: #30200c;
+
+  box-shadow: var(--buttonShadow);
+}
+
+
+/* ===================================
+   ALL BUTTONS
+   =================================== */
+
+button {
+  min-height: 55px;
+
+  border: none;
+
+  border-radius: var(--buttonRadius);
+
+  font-size: 1.15rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  user-select: none;
+
+  transition:
+    transform 0.12s ease,
+    filter 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+
+/* ===================================
+   NUMBER BUTTONS
+   =================================== */
+
+.numbers button {
+  background:
+    linear-gradient(
+      145deg,
+      #ffffff,
+      var(--numberColor)
+    );
+
+  color: var(--textDark);
+
+  box-shadow: var(--buttonShadow);
+}
+
+
+/* ===================================
+   OPERATOR BUTTONS
+   =================================== */
+
+.operators button {
+  background:
+    linear-gradient(
+      145deg,
+      #12c7cf,
+      var(--operatorColor)
+    );
+
+  color: white;
+
+  font-size: 1.25rem;
+
+  box-shadow: var(--buttonShadow);
+}
+
+
+/* ===================================
+   HOVER EFFECT
+   =================================== */
+
+button:hover {
+  filter: brightness(1.1);
+
+  box-shadow:
+    0 7px 15px rgba(0, 0, 0, 0.28);
+}
+
+
+/* ===================================
+   CLICK EFFECT
+   =================================== */
+
+button:active {
+  transform: scale(0.93);
+
+  box-shadow:
+    0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+
+/* ===================================
+   KEYBOARD FOCUS
+   =================================== */
+
+button:focus-visible {
+  outline: 3px solid rgba(0, 173, 181, 0.5);
+
+  outline-offset: 3px;
+}
+
+
+/* ===================================
+   MOBILE
+   =================================== */
+
+@media (max-width: 450px) {
+
+  body {
+    padding: 12px;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+
+    margin-bottom: 15px;
+  }
+
+  main {
+    width: 100%;
+
+    padding: 15px;
+
+    border-radius: 18px;
+  }
+
+  .display {
+    min-height: 85px;
+
+    font-size: 2rem;
+
+    padding: 15px;
+  }
+
+  button {
+    min-height: 50px;
+
+    font-size: 1rem;
+  }
+
+  .operators button {
+    font-size: 1.1rem;
+  }
+}
+
+
+/* ===================================
+   VERY SMALL SCREENS
+   =================================== */
+
+@media (max-width: 330px) {
+
+  main {
+    padding: 10px;
+  }
+
+  .container,
+  .numbers {
+    gap: 7px;
+  }
+
+  button {
+    min-height: 45px;
+  }
+
+  .display {
+    font-size: 1.7rem;
+  }
+}
